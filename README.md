@@ -29,7 +29,7 @@ flowchart TB
         C -- oui --> E
         C -- non --> R[Refus et passages proches]
     end
-    chercher --> repondre
+    chercher --> repondre --> A[Affichage avec les sources et le niveau de confiance]
 ```
 
 - **Découpage par titre.** Mon premier essai, un flux n8n, coupait les PDF tous les 1 000 caractères, au milieu des phrases. Ici, un passage correspond à une idée et garde son titre et sa page.

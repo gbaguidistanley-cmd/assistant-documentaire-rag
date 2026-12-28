@@ -1,0 +1,46 @@
+{
+  "passages": 63,
+  "recherche": {
+    "Mots exacts": {
+      "premier": 72,
+      "trois_premiers": 91,
+      "mrr": 0.81,
+      "questions": 32,
+      "ms": 0.1
+    },
+    "+ racines des mots": {
+      "premier": 81,
+      "trois_premiers": 88,
+      "mrr": 0.86,
+      "questions": 32,
+      "ms": 1.0
+    }
+  },
+  "directe": {
+    "premier": 100,
+    "trois_premiers": 100,
+    "mrr": 1.0,
+    "questions": 16
+  },
+  "reformulée": {
+    "premier": 62,
+    "trois_premiers": 75,
+    "mrr": 0.72,
+    "questions": 16
+  },
+  "seuils": {
+    "refus": 0.25,
+    "sur": 0.55
+  },
+  "reponses": [
+    {
+      "modele": "aucun (extrait)",
+      "sans_reserve": "16 justes sur 19",
+      "reponses_justes": "24 sur 32",
+      "refus_justifies": "4 sur 10",
+      "refus_a_tort": "5 sur 32",
+      "reponses_ecartees_par_le_controle": 0,
+      "secondes": 0.0
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.pytest_cache/
+# Vecteurs calculés sur l'ordinateur
+.index/
+# Documents personnels : à placer ici, jamais sur GitHub
+mes_documents/

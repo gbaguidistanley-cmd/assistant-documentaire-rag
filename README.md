@@ -13,19 +13,23 @@ Dans une entreprise, l'information existe mais elle est dispersée : règles de 
 ## Comment ça marche
 
 ```mermaid
-flowchart LR
-    D[Documents MD, TXT, PDF] --> P[Un passage par titre]
-    P --> M[Recherche par mots : BM25]
-    P --> S[Recherche par le sens : facultatif]
-    Q[Question] --> M & S
-    M & S --> F[Fusion des classements]
-    F --> C{Confiance suffisante ?}
-    C -- non --> R[Refus et passages proches]
-    C -- oui --> E[Extrait avec sa source]
-    C -- oui --> L[Phrase du modèle local]
-    L --> V{Sources et nombres vérifiés ?}
-    V -- oui --> OK[Réponse rédigée]
-    V -- non --> E
+flowchart TB
+    subgraph chercher [1. Chercher]
+        direction LR
+        P[Documents découpés par titre] --> M[Par mots : BM25] & S[Par le sens : facultatif]
+        Q[Question] --> M & S
+        M & S --> F[Fusion des classements]
+    end
+    subgraph repondre [2. Répondre ou refuser]
+        direction LR
+        C{{Confiance suffisante ?}} -- oui --> L[Phrase du modèle local]
+        L --> V{{Sources et nombres vérifiés ?}}
+        V -- oui --> OK[Réponse rédigée]
+        V -- non --> E[Extrait avec sa source]
+        C -- oui --> E
+        C -- non --> R[Refus et passages proches]
+    end
+    chercher --> repondre
 ```
 
 - **Découpage par titre.** Mon premier essai, un flux n8n, coupait les PDF tous les 1 000 caractères, au milieu des phrases. Ici, un passage correspond à une idée et garde son titre et sa page.

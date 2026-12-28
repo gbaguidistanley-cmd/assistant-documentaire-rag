@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assistant documentaire</title>
+  <link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Assistant documentaire</h1>
+      <p id="documents" class="discret">Chargement des documents</p>
+    </header>
+
+    <form id="formulaire">
+      <label for="question">Ta question</label>
+      <div class="ligne">
+        <input id="question" type="text" minlength="3" maxlength="500" autocomplete="off" required>
+        <button>Demander</button>
+      </div>
+    </form>
+
+    <div id="exemples" class="exemples" aria-label="Exemples de questions">
+      <button type="button">Combien de jours de télétravail par semaine sont autorisés ?</button>
+      <button type="button">J'ai cliqué sur un lien de phishing, que faire ?</button>
+      <button type="button">Quel est le montant de la prime de Noël ?</button>
+    </div>
+
+    <section id="resultat" aria-live="polite" hidden>
+      <p id="etiquette" class="etiquette"></p>
+      <p id="reponse" class="reponse"></p>
+      <p id="avertissement" class="discret"></p>
+      <h2 id="titre-sources">Sources</h2>
+      <ol id="sources"></ol>
+    </section>
+  </main>
+  <script src="/web/app.js"></script>
+</body>
+</html>
